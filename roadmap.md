@@ -3,5 +3,6 @@
 - [x] Connect all purchase links to the supplied Cakto checkout.
 - [x] Add FAQ, mobile purchase bar, ad message matching, and legal drafts.
 - [x] Verify rendering, mobile interactions, and automated tests.
-- [ ] Add real support email and seller-approved legal text — waiting for owner.
+- [x] Add real support email to contact and refund information.
+- [ ] Add seller identity and seller-approved legal text — waiting for owner.
 - [ ] Confirm Cakto PDF delivery and payment setup — requires owner checkout configuration.
