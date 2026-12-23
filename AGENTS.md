@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project architecture
+- Keep the sales experience in TanStack Start with CSS-only motion and lightweight observers to preserve fast mobile rendering.
+- Store public offer constants and ad-message matching in a client-safe module so all checkout links and campaign variants stay consistent.
