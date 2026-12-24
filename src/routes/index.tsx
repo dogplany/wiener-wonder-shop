@@ -5,7 +5,8 @@ import type { ReactNode } from 'react';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { CHECKOUT_URL, getEyebrow } from '@/lib/offer';
 import hero from '@/assets/hero.asset.json';
-import ramp from '@/assets/ramp.asset.json';
+import ramp from '@/assets/ramp-use.asset.json';
+import { TrainingGallery } from '@/components/training-gallery';
 
 const title = 'The Dachshund Puppy Plan — 21 Days to a Calm, Trained Pup (Spine-Safe)';
 const description = 'A 21-day dachshund puppy routine with 10 minutes a day, spine-safe guidance, a 63-page PDF and printable kit. $9.99 once, with a 7-day money-back guarantee.';
@@ -18,8 +19,8 @@ export const Route = createFileRoute('/')({
 function Checkout({ children = 'Get Instant Access — $9.99', compact = false }: { children?: ReactNode; compact?: boolean }) {
   return <a href={CHECKOUT_URL} data-cta="checkout" className={`checkout ${compact ? 'checkout-compact' : ''}`}>{children}<ArrowRight size={19} aria-hidden="true" /></a>;
 }
-function SectionHeading({ eyebrow, children, subtitle }: { eyebrow: string; children: ReactNode; subtitle?: string }) {
-  return <div className="section-heading"><span className="eyebrow">{eyebrow}</span><h2>{children}</h2>{subtitle && <p>{subtitle}</p>}</div>;
+function SectionHeading({ children, subtitle }: { children: ReactNode; subtitle?: string }) {
+  return <div className="section-heading"><h2>{children}</h2>{subtitle && <p>{subtitle}</p>}</div>;
 }
 const pains = [
   [Home, 'Puppy pads everywhere… and the pee everywhere else'],
@@ -43,8 +44,6 @@ const contents = [
 const faqs = [
   ['My puppy is 8 weeks old. Is it too early?', 'No. Start with the gentle first-week lessons; the plan notes what’s age-appropriate. Keep sessions gentle and follow your veterinarian’s guidance.'],
   ['Standard or miniature dachshund?', 'Both. The routines and spine-safe guidance apply to standard and miniature dachshunds.'],
-  ['What if my puppy is older, like 5–6 months?', 'Yes, start at Day 1. Older puppies often progress faster on commands and slower on habits; the plan covers both.'],
-  ['Do I need to print anything?', 'No. The printable kit is optional; everything works on your phone. You can also read the guide on a tablet or print it.'],
   ['How do I get the guide after paying?', 'You’ll get an instant download link right after checkout, plus a copy by email.'],
   ['Is this a substitute for a vet or trainer?', 'No. It’s an educational guide. The “when to call the vet” chapter helps you spot red flags early, and your vet always comes first for health concerns.'],
   ['What if it doesn’t work for us?', 'You have a 7-day money-back guarantee. Email us within 7 days for a full refund. Support contact: dogplany@gmail.com.'],
@@ -76,8 +75,7 @@ function PuppyPlan() {
       <section className="hero wrap" ref={heroRef}>
         <div className="hero-copy">
           <div className="hero-eyebrow"><span className="small-dot"/>{getEyebrow(utm_content)}</div>
-          <h1>A calmer, trained dachshund puppy <span className="highlight">in 21 days.</span></h1>
-          <p className="hero-promise">Without yelling. Without risking<br className="desktop-break"/> that long little back.</p>
+          <h1>A calmer, trained dachshund puppy <span className="highlight">in 21 days</span> — without yelling, and without risking that long little back.</h1>
           <p className="hero-description">One 10-minute, floor-level lesson a day. Potty, biting, barking, crying, and calm alone time — built specifically for dachshunds, not generic puppy advice.</p>
           <Checkout />
           <div className="micro-trust"><LockKeyhole size={13}/><span>Instant download · One-time payment<br/>7-day money-back guarantee</span></div>
@@ -85,21 +83,20 @@ function PuppyPlan() {
         </div>
         <div className="hero-visual">
           <img className="hero-photo" src={hero.url} alt="Happy miniature dachshund puppy on an ivory rug beside a small dog ramp in a sunny living room" fetchPriority="high" width={1152} height={1440}/>
-          <div className="photo-tag"><Heart size={15}/>Little lessons. A happier little life.</div>
           <div className="floating-note"><span className="note-icon"><ShieldCheck size={24}/></span><div><strong>Made for their long little backs.</strong><span>Gentle training. Floor-level lessons.</span></div></div>
-          <div className="photo-caption">A LITTLE PATIENCE. A WHOLE LOT OF LOVE.</div>
         </div>
       </section>
-      <div className="benefit-strip"><div className="wrap benefit-inner"><span><Clock3/>Just 10 minutes a day</span><span><Heart/>Positive reinforcement only</span><span><ShieldCheck/>Spine-safe routines</span><span><Download/>Yours instantly, for $9.99</span></div></div>
 
       <section className="section wrap reveal" id="familiar">
-        <SectionHeading eyebrow="YOU’RE NOT DOING THIS ALONE" subtitle="Big personality. Tiny legs. A few very real challenges.">Sound familiar?</SectionHeading>
+        <SectionHeading subtitle="Big personality. Tiny legs. A few very real challenges.">Sound familiar?</SectionHeading>
         <div className="pain-grid">{pains.map(([Icon, text]) => <div className="pain-card" key={text}><span className="icon-soft"><Icon size={24}/></span><h3>{text}</h3></div>)}</div>
         <div className="reassurance"><PawPrint size={27}/><p><strong>Dachshunds aren’t stubborn. They were bred to think for themselves.</strong> Generic training advice often makes things worse. This plan was built for how a dachshund’s brain, and back, actually work.</p></div>
       </section>
 
+      <TrainingGallery />
+
       <section className="how-section" id="how-it-works"><div className="wrap section reveal">
-        <SectionHeading eyebrow="SMALL STEPS. A STEADIER ROUTINE." subtitle="No overwhelm. No hours of training. Just one little win at a time.">How the 21 days work</SectionHeading>
+        <SectionHeading subtitle="No overwhelm. No hours of training. Just one little win at a time.">How the 21 days work</SectionHeading>
         <div className="steps">{([
           [BookOpen, '01', 'Open today’s lesson', '10 minutes, at floor level — no bending, no chasing.'],
           [Heart, '02', 'Practice one simple exercise', 'A few treats, plenty of praise, and a little patience.'],
@@ -109,18 +106,17 @@ function PuppyPlan() {
       </div></section>
 
       <section className="section wrap reveal" id="inside">
-        <SectionHeading eyebrow="ONE GUIDE. ALL THE LITTLE THINGS." subtitle="Practical, breed-specific guidance you can actually use tonight.">Everything inside the guide</SectionHeading>
+        <SectionHeading subtitle="Practical, breed-specific guidance you can actually use tonight.">Everything inside the guide</SectionHeading>
         <div className="inside-layout"><div className="book-scene"><div className="book"><div className="book-top">THE LITTLE LESSONS COLLECTION</div><PawPrint className="book-paw" size={30}/><h3>The Dachshund<br/>Puppy Plan</h3><p>21 Days to a Calm,<br/>Trained Pup</p><span className="book-label">SPINE-SAFE · POSITIVE TRAINING</span><img src={hero.url} alt="Dachshund puppy on an illustrative cover of the guide" loading="lazy" width={240} height={220}/><div className="book-footer">10 MINUTES A DAY. A HAPPIER LITTLE LIFE.</div></div><div className="kit-note"><Printer size={21}/><span><strong>Plus your printable kit</strong>Little tools for everyday progress.</span></div><p className="cover-note">Illustrative cover · 63-page digital PDF</p></div>
         <div className="contents-grid">{contents.map(([Icon, name, text]) => <div className="content-item" key={name}><Icon size={22}/><div><h3>{name}</h3><p>{text}</p></div></div>)}</div></div>
+        <div className="spine-highlight" id="spine-safe"><img src={ramp.url} alt="Dachshund puppy using a carpeted ramp to reach a sofa" loading="lazy" width={1100} height={825}/><p><strong>Built around the back:</strong> every lesson is floor-level, plus ramps, harness setup, and the safe way to lift and carry your puppy. Safer routines, fewer risky habits — not a promise to prevent IVDD or any medical condition.</p></div>
       </section>
 
-      <section className="spine-section" id="spine-safe"><div className="wrap spine-layout reveal"><div className="spine-image"><img src={ramp.url} alt="Dachshund puppy standing at floor level beside a carpeted ramp leading to a sofa" loading="lazy" width={1472} height={1104}/><span><ShieldCheck size={17}/>Their little back comes first.</span></div><div className="spine-copy"><span className="eyebrow">NOT AN AFTERTHOUGHT. THE STARTING POINT.</span><h2>Built around<br/>the back.</h2><p>Most puppy guides ignore the one thing dachshund owners worry about most.</p><p>Every lesson in this plan is done at floor level. The Spine-Safe Home chapter shows you ramps, harness setup, and the safe way to lift and carry your puppy — supporting chest and rear so the back stays level.</p><div className="spine-checks"><span><Check/>Floor-level lessons</span><span><Check/>Harness, not collar guidance</span><span><Check/>Safer lifting & home routines</span></div><div className="spine-disclaimer">Safer routines. Fewer risky habits. Not a promise to prevent IVDD or any medical condition.</div></div></div></section>
+      <section className="wrap compact-fit reveal"><div className="fit-card"><h3>For you and your little shadow?</h3><div>{['Just brought home a dachshund puppy (or about to)', 'Want calm, positive methods — no yelling', 'Have 10 minutes a day'].map(text => <p key={text}><Check size={18}/>{text}</p>)}</div></div></section>
 
-      <section className="section wrap reveal for-section"><SectionHeading eyebrow="LET’S MAKE SURE IT’S A GOOD FIT">For you and your little shadow?</SectionHeading><div className="fit-grid"><div className="fit-card"><h3><CircleCheck size={23}/>This plan is for you if…</h3>{['You just brought home a dachshund puppy (or you’re about to)', 'You want calm, positive methods — no yelling, no punishment', 'You have 10 minutes a day and a phone or printer'].map(text => <p key={text}><Check size={18}/>{text}</p>)}</div><div className="fit-card not-for"><h3><Heart size={23}/>Probably not your fit if…</h3>{['You’re looking for guard-dog or off-leash sport training', 'You want someone to train your puppy for you — this is a do-it-with-your-puppy guide'].map(text => <p key={text}><X size={17}/>{text}</p>)}</div></div></section>
+      <section className="offer-section" id="get-guide"><div className="wrap offer-layout reveal"><div className="offer-intro"><h2>Start Day 1<br/><span>tonight.</span></h2><p>A 21-day routine designed to help you build calmer habits — together, at your puppy’s pace.</p><div className="guarantee-inline"><ShieldCheck size={38}/><div><strong>7-Day Money-Back Guarantee</strong><p>Try the first lessons. If the plan doesn’t feel right for you and your puppy, email us within 7 days for a full refund. No forms, no hard feelings.</p></div></div></div><div className="offer-card"><span className="offer-card-label"><BookOpen size={16}/>YOUR COMPLETE PUPPY PLAN</span><h3>The Dachshund Puppy Plan</h3><p className="offer-sub">21 Days to a Calm, Trained Pup (Spine-Safe)</p><div className="price">$9.99<span>one-time payment<br/>no subscription, ever</span></div><p className="digital-delivery">Digital PDF — nothing is shipped by mail</p><div className="offer-inclusions">{['63-page digital PDF guide', 'Complete printable kit', '15 scent games', 'Spine-Safe Home chapter'].map(text => <p key={text}><CheckCheck size={18}/>{text}</p>)}</div><Checkout/><p className="secure-line"><LockKeyhole size={13}/>Secure checkout · Instant digital access</p><div className="offer-details"><span><Download size={15}/>Instant download after checkout</span><span><BookOpen size={15}/>Read on phone, tablet, or print it</span><span><ShieldCheck size={15}/>7-day money-back guarantee</span></div><p className="support-pending">For refunds: <a href="mailto:dogplany@gmail.com">dogplany@gmail.com</a>.</p></div></div></section>
 
-      <section className="offer-section" id="get-guide"><div className="wrap offer-layout reveal"><div className="offer-intro"><span className="eyebrow">A LITTLE PLAN. A FRESH START.</span><h2>Start Day 1<br/><span>tonight.</span></h2><p>A 21-day routine designed to help you build calmer habits — together, at your puppy’s pace.</p><div className="guarantee-inline"><ShieldCheck size={38}/><div><strong>7-Day Money-Back Guarantee</strong><p>Try the first lessons. If the plan doesn’t feel right for you and your puppy, email us within 7 days for a full refund. No forms, no hard feelings.</p></div></div></div><div className="offer-card"><span className="offer-card-label"><BookOpen size={16}/>YOUR COMPLETE PUPPY PLAN</span><h3>The Dachshund Puppy Plan</h3><p className="offer-sub">21 Days to a Calm, Trained Pup (Spine-Safe)</p><div className="price">$9.99<span>one-time payment<br/>no subscription, ever</span></div><div className="offer-inclusions">{['63-page digital PDF guide', 'Complete printable kit', '15 scent games', 'Spine-Safe Home chapter'].map(text => <p key={text}><CheckCheck size={18}/>{text}</p>)}</div><Checkout/><p className="secure-line"><LockKeyhole size={13}/>Secure checkout · Instant digital access</p><div className="offer-details"><span><Download size={15}/>Instant download after checkout</span><span><BookOpen size={15}/>Read on phone, tablet, or print it</span><span><ShieldCheck size={15}/>7-day money-back guarantee</span></div><p className="support-pending">For refunds: <a href="mailto:dogplany@gmail.com">dogplany@gmail.com</a>.</p></div></div></section>
-
-      <section className="section wrap faq-section reveal" id="faq"><SectionHeading eyebrow="A FEW THINGS YOU MIGHT BE WONDERING">Little questions. Honest answers.</SectionHeading><Accordion type="single" collapsible className="faq-list">{faqs.map(([question, answer], index) => <AccordionItem value={`faq-${index}`} key={question}><AccordionTrigger className="faq-trigger">{question}</AccordionTrigger><AccordionContent className="faq-answer">{answer}</AccordionContent></AccordionItem>)}</Accordion></section>
+      <section className="section wrap faq-section reveal" id="faq"><SectionHeading>Little questions. Honest answers.</SectionHeading><Accordion type="single" collapsible className="faq-list">{faqs.map(([question, answer], index) => <AccordionItem value={`faq-${index}`} key={question}><AccordionTrigger className="faq-trigger">{question}</AccordionTrigger><AccordionContent className="faq-answer">{answer}</AccordionContent></AccordionItem>)}</Accordion></section>
 
       <section className="final-section"><div className="wrap reveal"><PawPrint size={35}/><h2>Tonight’s accident doesn’t have <br/>to be tomorrow’s routine.</h2><p>21 days. 10 minutes a day. No yelling.</p><Checkout/><div className="final-trust">Instant download · One-time payment · 7-day money-back guarantee</div></div></section>
     </main>
