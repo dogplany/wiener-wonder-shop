@@ -42,7 +42,7 @@ export function TrainingGallery() {
   return () => window.clearInterval(timer);
  }, [api, playing, visible]);
  const go = (n: number) => { pause(); api?.scrollTo(n); };
- return <section ref={region} className="wrap gallery-section" aria-label="Training image gallery">
+ return <section ref={region} className="wrap gallery-section reveal" aria-label="Training image gallery">
   <Carousel opts={{ loop: true }} setApi={setApi} aria-label="Puppy training photos" onTouchStart={pause} onKeyDownCapture={(event) => { if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') { event.preventDefault(); go(index + (event.key === 'ArrowRight' ? 1 : -1)); } }}>
    <CarouselContent>{slides.map((slide, i) => <CarouselItem key={slide.caption} aria-label={`${i + 1} of 5`} aria-hidden={i !== index}><figure className="gallery-slide"><img src={slide.image} alt={slide.alt} width={1100} height={825} loading="lazy"/><figcaption>{slide.caption}</figcaption></figure></CarouselItem>)}</CarouselContent>
   </Carousel>

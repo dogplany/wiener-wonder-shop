@@ -1,7 +1,7 @@
 # Current tasks
-- [x] Shorten the sales page and restore the full headline; retain all five pain cards.
-- [x] Add five-slide photo carousel with swipe, arrows, dots and controllable four-second playback.
-- [x] Merge spine guidance into contents, compact fit card, reduce FAQ to five and clarify digital delivery.
-- [x] Verify mobile layout and carousel behaviour.
+- [ ] Tighten mobile hero, headings, cards, gallery and footer at 390px without overflow.
+- [ ] Update mobile purchase bar visibility and add a distinct final-section background photo.
+- [ ] Verify mobile layout, motion preferences, carousel and all sticky-bar states.
+- [ ] Replace gallery product slides and guide preview — waiting for both owner-supplied images.
 - [ ] Add seller identity and seller-approved legal text — waiting for owner.
 - [ ] Confirm Cakto English/USD international payment and PDF delivery configuration — requires owner checkout access.
