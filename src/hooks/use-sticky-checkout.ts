@@ -1,6 +1,6 @@
 import { useEffect, useState, type RefObject } from 'react';
 
-export function useStickyCheckout(hero: RefObject<HTMLElement | null>, offer: RefObject<HTMLDivElement | null>, final: RefObject<HTMLElement | null>) {
+export function useStickyCheckout(hero: RefObject<HTMLElement | null>, offer: RefObject<HTMLElement | null>, final: RefObject<HTMLElement | null>) {
   const [visible, setVisible] = useState(false);
   useEffect(() => {
     let pastHero = false;
