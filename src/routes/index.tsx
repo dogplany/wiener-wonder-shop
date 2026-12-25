@@ -5,10 +5,12 @@ import type { ReactNode } from 'react';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { CHECKOUT_URL, getEyebrow } from '@/lib/offer';
 import hero from '@/assets/hero.asset.json';
-import finalPhoto from '@/assets/puppy-final-home.asset.json';
+import product from '@/assets/puppy-plan-product.asset.json';
 import { useStickyCheckout } from '@/hooks/use-sticky-checkout';
 import { TrainingGallery } from '@/components/training-gallery';
 
+const purchaseReassurance = '7-day money-back guarantee · Instant download';
+const digitalLabel = 'Digital PDF guide + printable kit — instant download, nothing is shipped by mail';
 const title = 'The Dachshund Puppy Plan — 21 Days to a Calm, Trained Pup (Spine-Safe)';
 const description = 'A 21-day dachshund puppy routine with 10 minutes a day, spine-safe guidance, a 63-page PDF and printable kit. $9.99 once, with a 7-day money-back guarantee.';
 export const Route = createFileRoute('/')({
@@ -69,7 +71,7 @@ function PuppyPlan() {
     <div className="topbar"><ShieldCheck size={14} aria-hidden="true" />21-Day Plan <span>·</span> 10 Minutes a Day <span>·</span> Spine-Safe</div>
     <header className="header wrap">
       <a href="#" className="brand" aria-label="The Dachshund Puppy Plan home"><span className="brand-icon"><PawPrint size={24}/></span><span>The Dachshund<span>Puppy Plan</span></span></a>
-      <nav aria-label="Main navigation"><a href="#how-it-works">The plan</a><a href="#inside">What’s inside</a><a href="#faq">FAQs</a></nav>
+      <nav aria-label="Main navigation"><a href="#inside">The plan</a><a href="#inside">What’s inside</a><a href="#faq">FAQs</a></nav>
       <a href={CHECKOUT_URL} data-cta="checkout" className="header-cta">Get the guide <ArrowUpRight size={16}/></a>
     </header>
     <main id="main">
@@ -79,7 +81,7 @@ function PuppyPlan() {
           <h1>A calmer, trained dachshund puppy <span className="highlight">in 21 days</span> — without yelling, and without risking that long little back.</h1>
           <p className="hero-description">One 10-minute, floor-level lesson a day. Potty, biting, barking, crying, and calm alone time — built specifically for dachshunds, not generic puppy advice.</p>
           <Checkout />
-          <div className="micro-trust"><LockKeyhole size={13}/><span>Instant download · One-time payment<br/>7-day money-back guarantee</span></div>
+          <div className="micro-trust"><ShieldCheck size={13}/><span>{purchaseReassurance}</span></div>
           <div className="hero-checks"><span><Check size={14}/>63-page PDF</span><span><Check size={14}/>Printable kit included</span><span><Check size={14}/>Standard & miniature</span></div>
         </div>
         <div className="hero-visual">
@@ -94,32 +96,20 @@ function PuppyPlan() {
         <div className="reassurance"><PawPrint size={27}/><p><strong>Dachshunds aren’t stubborn. They were bred to think for themselves.</strong> Generic training advice often makes things worse. This plan was built for how a dachshund’s brain, and back, actually work.</p></div>
       </section>
 
-      <TrainingGallery />
-
-      <section className="how-section" id="how-it-works"><div className="wrap section reveal">
-        <SectionHeading subtitle="No overwhelm. No hours of training. Just one little win at a time.">How the 21 days work</SectionHeading>
-        <div className="steps">{([
-          [BookOpen, '01', 'Open today’s lesson', '10 minutes, at floor level — no bending, no chasing.'],
-          [Heart, '02', 'Practice one simple exercise', 'A few treats, plenty of praise, and a little patience.'],
-          [CalendarDays, '03', 'Tick it off. Keep going.', 'Mark your printable calendar and watch the routine click.'],
-        ] as const).map(([Icon, n, name, text]) => <div className="step" key={String(n)}><div className="step-top"><span className="step-number">{String(n)}</span>{typeof Icon !== 'string' && <Icon size={27}/>}</div><h3>{String(name)}</h3><p>{String(text)}</p></div>)}</div>
-        <p className="gentle-note"><Sparkles size={16}/>Missed a day? Just pick up where you left off. The plan is a routine, not a race.</p>
-      </div></section>
-
       <section className="section wrap reveal" id="inside">
         <SectionHeading subtitle="Practical, breed-specific guidance you can actually use tonight.">Everything inside the guide</SectionHeading>
-        <div className="inside-layout"><div className="book-scene"><div className="book"><div className="book-top">THE LITTLE LESSONS COLLECTION</div><PawPrint className="book-paw" size={30}/><h3>The Dachshund<br/>Puppy Plan</h3><p>21 Days to a Calm,<br/>Trained Pup</p><span className="book-label">SPINE-SAFE · POSITIVE TRAINING</span><div className="book-footer">10 MINUTES A DAY. A HAPPIER LITTLE LIFE.</div></div><div className="kit-note"><Printer size={21}/><span><strong>Plus your printable kit</strong>Little tools for everyday progress.</span></div><p className="cover-note">Illustrative cover · 63-page digital PDF</p></div>
-        <div className="contents-grid">{contents.map(([Icon, name, text]) => <div className="content-item" key={name}><Icon size={22}/><div><h3>{name}</h3><p>{text}</p></div></div>)}</div></div>
+        <div className="inside-layout"><div className="contents-grid">{contents.map(([Icon, name, text]) => <div className="content-item" key={name}><Icon size={22}/><div><h3>{name}</h3><p>{text}</p></div></div>)}</div></div>
         <div className="spine-highlight" id="spine-safe"><ShieldCheck className="spine-highlight-icon" size={44} aria-hidden="true"/><p><strong>Built around the back:</strong> every lesson is floor-level, plus ramps, harness setup, and the safe way to lift and carry your puppy. Safer routines, fewer risky habits — not a promise to prevent IVDD or any medical condition.</p></div>
+        <div className="inside-extras"><div id="how-it-works"><h3>Your daily routine</h3><p>Open today’s lesson. Practice for 10 minutes at floor level. Tick it off on your printable calendar.</p></div><div><h3>A good fit if you…</h3><ul><li>Have a new dachshund puppy</li><li>Want positive methods — no yelling</li><li>Have 10 minutes a day</li></ul></div></div>
       </section>
 
-      <section className="wrap compact-fit reveal"><div className="fit-card"><h3>For you and your little shadow?</h3><div>{['Just brought home a dachshund puppy (or about to)', 'Want calm, positive methods — no yelling', 'Have 10 minutes a day'].map(text => <p key={text}><Check size={18}/>{text}</p>)}</div></div></section>
+      <TrainingGallery />
 
-      <section className="offer-section" id="get-guide" ref={offerRef}><div className="wrap offer-layout reveal"><div className="offer-intro"><h2>Start Day 1<br/><span>tonight.</span></h2><p>A 21-day routine designed to help you build calmer habits — together, at your puppy’s pace.</p><div className="guarantee-inline"><ShieldCheck size={38}/><div><strong>7-Day Money-Back Guarantee</strong><p>Try the first lessons. If the plan doesn’t feel right for you and your puppy, email us within 7 days for a full refund. No forms, no hard feelings.</p></div></div></div><div className="offer-card reveal price-reveal"><span className="offer-card-label"><BookOpen size={16}/>YOUR COMPLETE PUPPY PLAN</span><h3>The Dachshund Puppy Plan</h3><p className="offer-sub">21 Days to a Calm, Trained Pup (Spine-Safe)</p><div className="price">$9.99<span>one-time payment<br/>no subscription, ever</span></div><p className="digital-delivery">Digital PDF — nothing is shipped by mail</p><div className="offer-inclusions">{['63-page digital PDF guide', 'Complete printable kit', '15 scent games', 'Spine-Safe Home chapter'].map(text => <p key={text}><CheckCheck size={18}/>{text}</p>)}</div><Checkout/><p className="secure-line"><LockKeyhole size={13}/>Secure checkout · Instant digital access</p><div className="offer-details"><span><Download size={15}/>Instant download after checkout</span><span><BookOpen size={15}/>Read on phone, tablet, or print it</span><span><ShieldCheck size={15}/>7-day money-back guarantee</span></div><p className="support-pending">For refunds: <a href="mailto:dogplany@gmail.com">dogplany@gmail.com</a>.</p></div></div></section>
+      <section className="offer-section" id="get-guide" ref={offerRef}><div className="wrap offer-layout reveal"><div className="offer-intro"><figure className="product-figure reveal price-reveal"><img src={product.url} alt="3D mockup of The Dachshund Puppy Plan book, tablet and printable cards" width={768} height={960} loading="lazy"/><figcaption>{digitalLabel}</figcaption></figure></div><div className="offer-card reveal price-reveal"><span className="offer-card-label"><BookOpen size={16}/>YOUR COMPLETE PUPPY PLAN</span><h3>The Dachshund Puppy Plan</h3><p className="offer-sub">21 Days to a Calm, Trained Pup (Spine-Safe)</p><div className="price">$9.99<span>one-time payment<br/>no subscription, ever</span></div><p className="digital-delivery">Digital PDF — nothing is shipped by mail</p><div className="offer-inclusions">{['63-page guide', '21-day plan', 'Spine-safe home chapter', 'Printable kit', '15 scent games', 'Instant download'].map(text => <p key={text}><CheckCheck size={18}/>{text}</p>)}</div><Checkout/><p className="secure-line"><ShieldCheck size={13}/>{purchaseReassurance}</p><div className="offer-guarantee"><strong>7-Day Money-Back Guarantee</strong><p>Try the first lessons. If the plan doesn’t feel right for you and your puppy, email us within 7 days for a full refund. No forms, no hard feelings.</p></div><p className="support-pending">For refunds: <a href="mailto:dogplany@gmail.com">dogplany@gmail.com</a>.</p></div></div></section>
 
       <section className="section wrap faq-section reveal" id="faq"><SectionHeading>Little questions. Honest answers.</SectionHeading><Accordion type="single" collapsible className="faq-list">{faqs.map(([question, answer], index) => <AccordionItem value={`faq-${index}`} key={question}><AccordionTrigger className="faq-trigger">{question}</AccordionTrigger><AccordionContent className="faq-answer">{answer}</AccordionContent></AccordionItem>)}</Accordion></section>
 
-      <section className="final-section" ref={finalRef}><img className="final-photo" src={finalPhoto.url} alt="" width={1440} height={810} loading="lazy"/><div className="wrap reveal"><PawPrint size={35}/><h2>Tonight’s accident doesn’t have <br/>to be tomorrow’s routine.</h2><p>21 days. 10 minutes a day. No yelling.</p><Checkout/><div className="final-trust">Instant download · One-time payment · 7-day money-back guarantee</div></div></section>
+      <section className="final-section product-final" ref={finalRef}><div className="wrap final-layout"><figure className="product-figure reveal price-reveal"><img src={product.url} alt="The Dachshund Puppy Plan digital guide and printable kit product mockup" width={768} height={960} loading="lazy"/><figcaption>{digitalLabel}</figcaption></figure><div className="final-copy reveal"><h2>Your first 21 days, handled.</h2><p>10 minutes a day. No yelling. Spine-safe from day one.</p><div className="final-price">$9.99 <span>one-time</span></div><Checkout>Get Instant Access</Checkout><div className="final-trust">{purchaseReassurance}</div></div></div></section>
     </main>
     <footer className="footer wrap"><div className="footer-top"><div className="brand"><span className="brand-icon"><PawPrint size={22}/></span><span>The Dachshund<span>Puppy Plan</span></span></div><div className="footer-links"><a href="mailto:dogplany@gmail.com">dogplany@gmail.com</a><Link to="/privacy">Privacy Policy</Link><Link to="/terms">Terms</Link></div></div><p className="footer-disclaimer">This guide is for educational purposes and does not replace veterinary advice. If your puppy shows signs of pain, illness, or injury, contact your veterinarian. Results vary by puppy and consistency.</p><div className="footer-bottom"><span>© 2026 The Dachshund Puppy Plan</span><span>Made for little dogs. And the people who love them.</span></div></footer>
     <div className={`sticky-cta ${stickyVisible ? 'visible' : ''}`} aria-hidden={!stickyVisible}><span>$9.99 · Instant download</span><a href={CHECKOUT_URL} data-cta="checkout" className="checkout checkout-compact" tabIndex={stickyVisible ? 0 : -1}>Get Instant Access<ArrowRight size={16} aria-hidden="true"/></a></div>

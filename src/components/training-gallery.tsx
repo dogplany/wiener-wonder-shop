@@ -5,14 +5,14 @@ import ramp from '@/assets/ramp-use.asset.json';
 import hold from '@/assets/safe-hold.asset.json';
 import potty from '@/assets/potty-praise.asset.json';
 import toy from '@/assets/rope-toy.asset.json';
-import kit from '@/assets/guide-kit.asset.json';
+import kit from '@/assets/puppy-plan-product.asset.json';
 export const GALLERY_INTERVAL = 4000;
 const slides = [
  { image: ramp.url, caption: 'Ramps, taught the calm way', alt: 'Dachshund puppy walking up a carpeted ramp toward a sofa' },
  { image: hold.url, caption: 'The spine-safe way to pick her up', alt: 'Hands supporting a dachshund puppy under the chest and rear, keeping the back level' },
  { image: potty.url, caption: 'Praise the right spot', alt: 'Dachshund puppy on a potty pad receiving praise and a treat' },
  { image: toy.url, caption: 'Redirect the biting', alt: 'Dachshund puppy chewing a rope toy on an ivory rug' },
- { image: kit.url, caption: '63-page guide + printable kit', alt: 'Illustrative digital guide on a tablet beside a printed calendar and checklists' },
+ { image: kit.url, caption: 'Digital PDF guide + printable kit', alt: 'Owner-supplied 3D mockup of the digital guide, tablet and printable cards' },
 ];
 export function TrainingGallery() {
  const [api, setApi] = useState<CarouselApi>();
@@ -47,6 +47,6 @@ export function TrainingGallery() {
    <CarouselContent>{slides.map((slide, i) => <CarouselItem key={slide.caption} aria-label={`${i + 1} of 5`} aria-hidden={i !== index}><figure className="gallery-slide"><img src={slide.image} alt={slide.alt} width={1100} height={825} loading="lazy"/><figcaption>{slide.caption}</figcaption></figure></CarouselItem>)}</CarouselContent>
   </Carousel>
   <div className="gallery-controls"><button type="button" aria-label="Previous photo" onClick={() => { pause(); api?.scrollPrev(); }}><ArrowLeft size={18}/></button><div className="gallery-dots">{slides.map((slide, i) => <button type="button" key={slide.caption} aria-label={`Show photo ${i + 1}`} aria-current={i === index ? 'true' : undefined} onClick={() => go(i)}><span/></button>)}</div><button type="button" aria-label="Next photo" onClick={() => { pause(); api?.scrollNext(); }}><ArrowRight size={18}/></button><button type="button" className="gallery-play" onClick={() => setPlaying(p => !p)}>{playing ? <Pause size={14}/> : <Play size={14}/>} {playing ? 'Pause slideshow' : 'Play slideshow'}</button></div>
-  <p className="gallery-note">Illustrative training photos and kit mockup. Swipe to explore.</p>
+  <p className="gallery-note">Training photos and product mockup. Digital files only — nothing is shipped. Swipe to explore.</p>
  </section>;
 }
