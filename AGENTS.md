@@ -32,3 +32,5 @@ use the editor.
 ## Project architecture
 - Keep the sales experience in TanStack Start with CSS-only motion and lightweight observers to preserve fast mobile rendering.
 - Store public offer constants and ad-message matching in a client-safe module so all checkout links and campaign variants stay consistent.
+
+- Keep the Meta Pixel browser-only, consent-gated through the shared consent module, and initialize once with automatic matching and automatic events off to avoid duplicate or unintended tracking.
