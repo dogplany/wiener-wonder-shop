@@ -9,8 +9,18 @@
 // You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
+// GitHub Pages build (set by .github/workflows/deploy.yml): static prerender
+// under the /wiener-wonder-shop/ subpath. Unset on Lovable, so its build is unchanged.
+const isGitHubPages = process.env.GITHUB_PAGES === "true";
+
 export default defineConfig({
+  vite: {
+    base: isGitHubPages ? "/wiener-wonder-shop/" : "/",
+  },
   tanstackStart: {
+    ...(isGitHubPages
+      ? { prerender: { enabled: true, crawlLinks: true } }
+      : {}),
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this
     server: { entry: "server" },
