@@ -26,10 +26,10 @@ jobs:
           GITHUB_PAGES: "true"
         run: bun run build
       - name: Show build output
-        run: ls -R dist | head -n 100
+        run: ls -R .output | head -n 100
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: dist/client
+          path: .output/public
   deploy:
     needs: build
     runs-on: ubuntu-latest
