@@ -1,8 +1,7 @@
 # Current tasks
-- [ ] Polish the eight-section bundle flow and natural image proportions.
-- [ ] Add regional consent dialog with separate analytics and advertising choices.
-- [ ] Add consent-aware Meta Pixel and verify all checkout clicks without changing destinations.
-- [ ] Check mobile, desktop, tests and publish the changes.
-- [ ] Confirm published source and CTA destinations after deployment finishes.
+- [ ] Finish the merged bundle page with numbered contents and three exact checkout choices.
+- [ ] Verify consent-aware PageView, pricing ViewContent and per-product InitiateCheckout events.
+- [ ] Check desktop and 390px mobile layouts, natural images, carousel controls and sticky bar.
+- [ ] Run the project tests, fix any build errors and commit the verified changes.
 - [ ] Add seller identity and seller-approved legal text — waiting for owner.
 - [ ] Confirm Cakto English/USD international payment and PDF delivery configuration — requires owner checkout access.

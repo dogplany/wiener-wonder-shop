@@ -1,5 +1,6 @@
 import type { MouseEvent } from 'react';
 import { canTrack, onConsentChange, readChoice } from './consent';
+import type { OfferProduct } from './offer';
 
 export const PIXEL_ID = '3428170890725951';
 export const META_BASE_CODE = `/* Meta Pixel 3428170890725951 — loaded only when advertising is permitted. */
@@ -26,6 +27,7 @@ declare global {
 }
 let allowed = false;
 let pageTracked = false;
+let pricingTracked = false;
 
 function initialize() {
   window.startPuppyPixel?.();
@@ -42,7 +44,6 @@ export function startPageTracking() {
     if (!pageTracked) {
       pageTracked = true;
       window.fbq?.('track', 'PageView');
-      window.fbq?.('track', 'ViewContent', { content_name: 'The Dachshund Puppy Plan', value: 9.99, currency: 'USD' });
     }
   });
   const unsubscribe = onConsentChange(() => {
@@ -58,9 +59,16 @@ export function startPageTracking() {
   return () => { active = false; allowed = false; unsubscribe(); };
 }
 
-export function handleCheckoutClick(_event: MouseEvent<HTMLAnchorElement>) {
+export function trackPricingView() {
+  if (pricingTracked || !allowed || readChoice('advertising') === 'denied') return;
+  initialize();
+  pricingTracked = true;
+  window.fbq?.('track', 'ViewContent', { content_name: 'Dachshund Guide Choices' });
+}
+
+export function handleCheckoutClick(_event: MouseEvent<HTMLAnchorElement>, product: OfferProduct) {
   // Synchronous call precedes the anchor's native navigation. Never rewrite its href.
   if (!allowed || readChoice('advertising') === 'denied') return;
   initialize();
-  window.fbq?.('track', 'InitiateCheckout', { value: 9.99, currency: 'USD' });
+  window.fbq?.('track', 'InitiateCheckout', { content_name: product.name, value: product.price, currency: 'USD' });
 }
