@@ -2,8 +2,8 @@ import type { MouseEvent } from 'react';
 import { canTrack, onConsentChange, readChoice } from './consent';
 import type { OfferProduct } from './offer';
 
-export const PIXEL_ID = '3428170890725951';
-export const META_BASE_CODE = `/* Meta Pixel 3428170890725951 — loaded only when advertising is permitted. */
+export const PIXEL_ID = '1697078762154029';
+export const META_BASE_CODE = `/* Meta Pixel 1697078762154029 — loaded only when advertising is permitted. */
 window.startPuppyPixel = function () {
  if (window.fbq) return;
  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
@@ -11,8 +11,8 @@ window.startPuppyPixel = function () {
  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];
  t=b.createElement(e);t.defer=!0;t.src=v;s=b.getElementsByTagName(e)[0];
  s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
- fbq('set','autoConfig',false,'3428170890725951');
- fbq('init','3428170890725951',{}, {agent:'lovable'});
+ fbq('set','autoConfig',false,'1697078762154029');
+ fbq('init','1697078762154029',{}, {agent:'lovable'});
 };`;
 
 type Pixel = ((...args: unknown[]) => void) & {
