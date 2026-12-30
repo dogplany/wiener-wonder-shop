@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from '@tanstack/react-router';
-import { useEffect, useRef, useState } from 'react';
+import { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { ArrowRight, ArrowUpRight, BookOpen, Brain, CalendarDays, Check, Hand, Home, Moon, PawPrint, Printer, ShieldCheck, Stethoscope, Volume2 } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
@@ -7,7 +7,7 @@ import { COMPLETE_KIT, COMPLETE_KIT_GUIDES, PUPPY_PLAN, SPINE_SAFE, type OfferPr
 import hero from '@/assets/hero.asset.json';
 import product from '@/assets/puppy-plan-product.asset.json';
 import { useStickyCheckout } from '@/hooks/use-sticky-checkout';
-import { TrainingGallery } from '@/components/training-gallery';
+const TrainingGallery = lazy(() =>  import('@/components/training-gallery').then((m) => ({ default: m.TrainingGallery })),);
 import { handleCheckoutClick, startPageTracking, trackPricingView } from '@/lib/meta-pixel';
 
 const purchaseReassurance = '7-day money-back guarantee · Instant download';
@@ -136,7 +136,7 @@ function PuppyPlan() {
         <div className="spine-highlight" id="spine-safe"><ShieldCheck className="spine-highlight-icon" size={44} aria-hidden="true"/><p><strong>Why spine-safe habits matter:</strong> Dachshunds can be at risk of intervertebral disc disease (IVDD), a condition affecting the spine. This plan teaches floor-level lessons, ramps, harness setup, and safe lifting and carrying. These habits do not guarantee prevention or treatment of IVDD or any medical condition, and this guide does not replace veterinary advice. Contact your veterinarian about pain, weakness, or mobility changes.</p></div>
       </section>
 
-      <TrainingGallery />
+      <Suspense fallback={null}>              <TrainingGallery />            </Suspense>
 
       <section className="choice-section" id="choose-plan" ref={offerRef} aria-label="Choose your dachshund guide">
         <div className="wrap reveal">
