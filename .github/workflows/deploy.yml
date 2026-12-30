@@ -40,6 +40,21 @@ jobs:
               json.dump(data, open(path, 'w'), indent=2)
               print('fetched', url, os.path.getsize(dest))
           PY
+      - name: Compress images
+        run: |
+          pip install --quiet Pillow
+          python3 - <<'PY'
+          import glob, os
+          from PIL import Image
+          for path in glob.glob('public/**/*.webp', recursive=True):
+              name = os.path.basename(path).lower()
+              max_w = 800 if 'product' in name else 900
+              im = Image.open(path).convert('RGB')
+              if im.width > max_w:
+                  im = im.resize((max_w, round(im.height * max_w / im.width)), Image.LANCZOS)
+              im.save(path, 'WEBP', quality=78, method=6)
+              print('compressed', path, im.size, os.path.getsize(path))
+          PY
       - name: Build static site
         env:
           GITHUB_PAGES: "true"
