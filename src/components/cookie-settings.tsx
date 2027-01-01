@@ -30,7 +30,7 @@ export function CookieSettings() {
     const prior = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     const overflow = document.body.style.overflow;
     const padding = document.body.style.paddingBottom;
-    if (policy) {
+    if (policy || !open) {
       const observer = new ResizeObserver(() => { document.body.style.paddingBottom = `${panel.current?.offsetHeight ?? 0}px`; });
       if (panel.current) observer.observe(panel.current);
       return () => { observer.disconnect(); document.body.style.paddingBottom = padding; };
@@ -55,8 +55,8 @@ export function CookieSettings() {
   };
   return <div className="cookie-settings">
     <button type="button" aria-expanded={showing} onClick={() => { setOpen(true); setCustomize(true); }}>Cookie settings</button>
-    {showing && <div ref={panel} className={policy ? 'cookie-policy-panel' : 'cookie-backdrop'}>
-      <section aria-label="Your privacy choices" role={policy ? undefined : 'dialog'} aria-modal={policy ? undefined : true} className="cookie-preferences">
+    {showing && <div ref={panel} className={policy || !open ? 'cookie-policy-panel' : 'cookie-backdrop'}>
+      <section aria-label="Your privacy choices" role={policy || !open ? undefined : 'dialog'} aria-modal={policy || !open ? undefined : true} className="cookie-preferences">
         <h2>Your privacy choices</h2>
         <p>We count visits without identifying you. If you accept, we also measure clicks. Advertising cookies help measure visits and buy-button clicks. This helps us improve the site and measure our advertising. <Link to="/privacy">Privacy Policy</Link></p>
         {privacySignal && <p>Your browser’s privacy signal applies. Optional tracking stays off.</p>}
