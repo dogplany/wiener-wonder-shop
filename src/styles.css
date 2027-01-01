@@ -173,3 +173,4 @@ body{background-color:var(--background);background-image:radial-gradient(var(--p
 @media(prefers-reduced-motion:reduce){.editorial-seal svg:first-child{animation:none}.vsl-player button:hover{transform:none}}
 
 .vsl-section>.checkout{margin-top:26px}
+@media(max-width:767px){.site{--buy-bar-height:calc(54px + env(safe-area-inset-bottom))}.sticky-cta{padding:7px 14px calc(7px + env(safe-area-inset-bottom))}.sticky-cta .checkout{min-height:36px;padding:8px 12px;font-size:11px}.sticky-cta>span{font-size:9px}}
