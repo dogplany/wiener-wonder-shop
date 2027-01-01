@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link, useLocation } from '@tanstack/react-router';
+import { Link } from '@tanstack/react-router';
 import { needsAnswer, onConsentChange, readChoice, saveChoices } from '@/lib/consent';
 
 export function CookieSettings() {
@@ -10,8 +10,6 @@ export function CookieSettings() {
   const [advertising, setAdvertising] = useState(false);
   const [privacySignal, setPrivacySignal] = useState(false);
   const panel = useRef<HTMLDivElement>(null);
-  const path = useLocation({ select: location => location.pathname });
-  const policy = path === '/privacy';
   const showing = open || banner;
   useEffect(() => {
     let active = true;
@@ -26,37 +24,21 @@ export function CookieSettings() {
   }, []);
   useEffect(() => {
     if (!showing) return;
-    const content = document.getElementById('application-content');
-    const prior = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-    const overflow = document.body.style.overflow;
     const padding = document.body.style.paddingBottom;
-    if (policy || !open) {
-      const observer = new ResizeObserver(() => { document.body.style.paddingBottom = `${panel.current?.offsetHeight ?? 0}px`; });
-      if (panel.current) observer.observe(panel.current);
-      return () => { observer.disconnect(); document.body.style.paddingBottom = padding; };
-    }
-    content?.setAttribute('inert', ''); document.body.style.overflow = 'hidden';
-    panel.current?.querySelector<HTMLButtonElement>('button')?.focus();
-    const trap = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') { event.preventDefault(); return; }
-      if (event.key !== 'Tab') return;
-      const controls = panel.current?.querySelectorAll<HTMLElement>('a[href],button:not(:disabled),input:not(:disabled)');
-      if (!controls?.length) return;
-      const first = controls[0]; const last = controls[controls.length - 1];
-      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last?.focus(); }
-      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); }
-    };
-    document.addEventListener('keydown', trap);
-    return () => { content?.removeAttribute('inert'); document.body.style.overflow = overflow; document.removeEventListener('keydown', trap); prior?.focus(); };
-  }, [showing, policy, customize]);
+    const observer = new ResizeObserver(() => {
+      document.body.style.paddingBottom = `${panel.current?.offsetHeight ?? 0}px`;
+    });
+    if (panel.current) observer.observe(panel.current);
+    return () => { observer.disconnect(); document.body.style.paddingBottom = padding; };
+  }, [showing, customize]);
   const choose = (a: boolean, ads: boolean) => {
     saveChoices({ analytics: a ? 'granted' : 'denied', advertising: ads ? 'granted' : 'denied' });
     setOpen(false); setBanner(false); setCustomize(false);
   };
   return <div className="cookie-settings">
     <button type="button" aria-expanded={showing} onClick={() => { setOpen(true); setCustomize(true); }}>Cookie settings</button>
-    {showing && <div ref={panel} className={policy || !open ? 'cookie-policy-panel' : 'cookie-backdrop'}>
-      <section aria-label="Your privacy choices" role={policy || !open ? undefined : 'dialog'} aria-modal={policy || !open ? undefined : true} className="cookie-preferences">
+    {showing && <div ref={panel} className="cookie-policy-panel">
+      <section aria-label="Your privacy choices" role="region" className="cookie-preferences">
         <h2>Your privacy choices</h2>
         <p>We count visits without identifying you. If you accept, we also measure clicks. Advertising cookies help measure visits and buy-button clicks. This helps us improve the site and measure our advertising. <Link to="/privacy">Privacy Policy</Link></p>
         {privacySignal && <p>Your browser’s privacy signal applies. Optional tracking stays off.</p>}

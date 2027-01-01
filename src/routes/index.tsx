@@ -1,11 +1,12 @@
 import { createFileRoute, Link } from '@tanstack/react-router';
 import { Suspense, lazy, useEffect, useRef, useState } from 'react';
-import { ArrowRight, ArrowUpRight, BookOpen, Brain, CalendarDays, Check, Hand, Home, Moon, PawPrint, Printer, ShieldCheck, Stethoscope, Volume2 } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, BookOpen, Brain, CalendarDays, Check, Hand, Home, Moon, PawPrint, Printer, ShieldCheck, Stethoscope, Volume2, Play } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { COMPLETE_KIT, COMPLETE_KIT_GUIDES, PUPPY_PLAN, SPINE_SAFE, type OfferProduct, getEyebrow } from '@/lib/offer';
 import hero from '@/assets/hero.asset.json';
 import product from '@/assets/puppy-plan-product.asset.json';
+import videoPoster from '@/assets/puppy-final-home.asset.json';
 import { useStickyCheckout } from '@/hooks/use-sticky-checkout';
 const TrainingGallery = lazy(() =>  import('@/components/training-gallery').then((m) => ({ default: m.TrainingGallery })),);
 import { handleCheckoutClick, startPageTracking, trackPricingView } from '@/lib/meta-pixel';
@@ -40,7 +41,7 @@ function ChoiceCard({ product: item, label, description: copy, items, buttonLabe
     <h3>{item.name}</h3>
     <p className="choice-description">{copy}</p>
     <ul className="choice-list">{items.map(text => <li key={text}><Check size={16} aria-hidden="true"/>{text}</li>)}</ul>
-    {separateValue && <p className="choice-separate">{separateValue}</p>}
+    {separateValue && <p className="choice-separate">Separate value: <s>US$ 29.96</s></p>}
     <div className="choice-price">US$ {item.price.toFixed(2)}<span>one-time payment</span></div>
     <Checkout product={item}>{buttonLabel}</Checkout>
   </article>;
@@ -79,6 +80,7 @@ function PuppyPlan() {
   const finalRef = useRef<HTMLElement>(null);
   const stickyVisible = useStickyCheckout(heroRef, offerRef, finalRef);
   const [ready, setReady] = useState(false);
+  const [videoNotice, setVideoNotice] = useState(false);
 
   useEffect(() => {
     setReady(true);
@@ -114,14 +116,17 @@ function PuppyPlan() {
           <div className="hero-checks"><span><Check size={14}/>63-page PDF</span><span><Check size={14}/>Printable kit included</span><span><Check size={14}/>Standard & miniature</span></div>
         </div>
         <div className="hero-visual">
+          <div className="editorial-seal" aria-label="21 days, spine-safe, no yelling"><svg viewBox="0 0 120 120" aria-hidden="true"><defs><path id="seal-circle" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs><text><textPath href="#seal-circle" textLength="276">21 DAYS • SPINE-SAFE • NO YELLING • </textPath></text></svg><PawPrint size={30} aria-hidden="true"/></div>
           <img className="hero-photo" src={hero.url} alt="Happy miniature dachshund puppy on an ivory rug beside a small dog ramp in a sunny living room" fetchPriority="high" width={1152} height={1440}/>
           <div className="floating-note"><span className="note-icon"><ShieldCheck size={24}/></span><div><strong>Made for their long little backs.</strong><span>Gentle training. Floor-level lessons.</span></div></div>
         </div>
       </section>
 
-      <section className="section wrap how-bundle reveal" id="how-it-works">
-        <SectionHeading>How it works</SectionHeading>
-        <div className="bundle-steps">{['Download instantly', "Follow today's 10-minute floor-level lesson", 'Repeat for 21 days'].map((step, index) => <div className="bundle-step" key={step}><span>{index + 1}</span><h3>{step}</h3></div>)}</div>
+      <section className="vsl-section section wrap reveal" id="watch">
+        <SectionHeading subtitle="60 seconds — see how the plan works">Watch: the first 21 days, handled</SectionHeading>
+        <div className="vsl-player"><img src={videoPoster.url} alt="Dachshund puppy at home — video preview poster" width={1536} height={864} loading="lazy"/><button type="button" aria-label="Play plan preview" onClick={() => setVideoNotice(true)}><Play size={32} fill="currentColor" aria-hidden="true"/></button><span className="vsl-sticker">A little plan. A lot of love.</span></div>
+        <p className="vsl-note" role="status">{videoNotice ? 'The video is not available yet. This is a preview poster only.' : 'Video preview coming soon — poster only.'}</p>
+        <Checkout product={PUPPY_PLAN}>Get Instant Access — $9.99</Checkout>
       </section>
 
       <section className="section wrap reveal" id="familiar">
@@ -130,17 +135,24 @@ function PuppyPlan() {
         <div className="reassurance"><PawPrint size={27}/><p><strong>Dachshunds aren’t stubborn. They were bred to think for themselves.</strong> Generic training advice often makes things worse. This plan was built for how a dachshund’s brain, and back, actually work.</p></div>
       </section>
 
+      <section className="section wrap how-bundle reveal" id="how-it-works">
+        <SectionHeading>How it works</SectionHeading>
+        <div className="bundle-steps">{['Download instantly', "Follow today's 10-minute floor-level lesson", 'Repeat for 21 days'].map((step, index) => <div className="bundle-step" key={step}><span>{index + 1}</span><h3>{step}</h3></div>)}</div>
+        <div className="day-timeline" aria-label="Your 21-day timeline">{[1, 7, 14, 21].map(day => <div key={day}><span className="timeline-dot"/><strong>Day {day}</strong></div>)}</div>
+      </section>
+
       <section className="section wrap reveal" id="inside">
         <SectionHeading subtitle="One digital bundle. A clear plan for your first weeks together.">What’s in the bundle</SectionHeading>
         <div className="bundle-layout"><ProductFigure/><div className="contents-grid">{contents.map(([Icon, name, text], index) => <article className="content-item" key={name}><div className="content-item-top"><span className="content-number">{String(index + 1).padStart(2, '0')}</span><Icon size={19} aria-hidden="true"/></div><div><h3>{name}</h3><p>{text}</p></div></article>)}</div></div>
         <div className="spine-highlight" id="spine-safe"><ShieldCheck className="spine-highlight-icon" size={44} aria-hidden="true"/><p><strong>Why spine-safe habits matter:</strong> Dachshunds can be at risk of intervertebral disc disease (IVDD), a condition affecting the spine. This plan teaches floor-level lessons, ramps, harness setup, and safe lifting and carrying. These habits do not guarantee prevention or treatment of IVDD or any medical condition, and this guide does not replace veterinary advice. Contact your veterinarian about pain, weakness, or mobility changes.</p></div>
       </section>
 
-      <Suspense fallback={null}>              <TrainingGallery />            </Suspense>
+      <Suspense fallback={<div className="gallery-loading wrap">Training photos and printable-kit mockup</div>}><TrainingGallery /></Suspense>
 
       <section className="choice-section" id="choose-plan" ref={offerRef} aria-label="Choose your dachshund guide">
         <div className="wrap reveal">
           <SectionHeading subtitle="Choose the guide that fits your dog, or get all four together.">Choose your dachshund guide</SectionHeading>
+          <div className="pricing-mockup"><ProductFigure/></div>
           <div className="choice-grid">
             <ChoiceCard product={PUPPY_PLAN} label="For puppies" description="A gentle 21-day routine for your new puppy, with 10-minute floor-level lessons." items={['63-page digital guide', '21-day plan + printable kit', '15 scent games']} buttonLabel="Get the Puppy Plan"/>
             <ChoiceCard product={SPINE_SAFE} label="For adult dachshunds" description="Practical home and habits guidance for everyday life with an adult dachshund." items={['24-page digital guide', 'Home and habits guidance', 'Instant download']} buttonLabel="Get Spine-Safe"/>

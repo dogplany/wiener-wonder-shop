@@ -1,8 +1,9 @@
 # Current tasks
-- [x] Finish the merged bundle page with numbered contents and three exact checkout choices.
-- [x] Finish the premium visual redesign of the final CTA only, preserving its copy, price and checkout.
-- [x] Verify consent-aware PageView, pricing ViewContent and per-product InitiateCheckout events.
-- [x] Check desktop and 390px mobile layouts, natural images, carousel controls and sticky bar.
-- [x] Run the project tests, fix any build errors and commit the verified changes.
+- [ ] Add VSL poster shell after hero, with an honest unavailable-video state and matching Puppy Plan CTA.
+- [ ] Check the entire top-to-footer scroll for empty sections.
+- [ ] Redesign the full page with warm editorial colors, organic shapes and premium tactile cards.
+- [ ] Add the circular seal and Day 1/7/14/21 timeline; retain all offers and tracking.
+- [ ] Make cookie choices nonblocking and discreet at the bottom.
+- [ ] Verify desktop/mobile, checkout links, animations, cookies and tests; save without publishing.
 - [ ] Add seller identity and seller-approved legal text — waiting for owner.
-- [ ] Confirm Cakto English/USD international payment and PDF delivery configuration — requires owner checkout access.
+- [ ] Confirm Cakto payment/delivery configuration — requires owner checkout access.
