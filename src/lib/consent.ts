@@ -42,10 +42,38 @@ function isConsentRequiredRegion(): Promise<boolean> {
   return (consentRegion ??= askEverywhere() ? Promise.resolve(true) : lookupConsentRegion());
 }
 
+const CONSENT_TIMEZONES = new Set([
+  "America/Atikokan","America/Blanc-Sablon","America/Cambridge_Bay","America/Creston",
+  "America/Dawson","America/Edmonton","America/Glace_Bay","America/Goose_Bay",
+  "America/Halifax","America/Inuvik","America/Iqaluit","America/Moncton",
+  "America/Rankin_Inlet","America/Regina","America/Resolute","America/St_Johns",
+  "America/Toronto","America/Vancouver","America/Whitehorse","America/Winnipeg",
+  "America/Yellowknife",
+]);
+
+function timezoneNeedsConsent(): boolean {
+  // GitHub Pages has no /cdn-cgi/trace, so the trace lookup always failed there
+  // and every visitor (including the US audience) got the blocking consent modal
+  // with the pixel off. Fall back to the device timezone: Europe and Canada ask
+  // first; US/Australia/NZ timezones use opt-out measurement. Unknown stays safe.
+  try {
+    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone ?? "";
+    if (tz.startsWith("Europe/") || CONSENT_TIMEZONES.has(tz)) return true;
+    if (
+      tz.startsWith("America/") || tz.startsWith("Australia/") ||
+      tz.startsWith("Pacific/Auckland") || tz.startsWith("Pacific/Chatham") ||
+      tz.startsWith("US/") || tz === "America/Phoenix"
+    ) return false;
+    return true;
+  } catch {
+    return true;
+  }
+}
+
 async function lookupConsentRegion(): Promise<boolean> {
   try {
     const res = await fetch("/cdn-cgi/trace", { signal: AbortSignal.timeout(2000) });
-    if (!res.ok) return true;
+    if (!res.ok) return timezoneNeedsConsent();
     const trace = await res.text();
     // Behind a rewrite proxy the trace answers for the proxy's connection under another host.
     const host = trace
@@ -53,12 +81,12 @@ async function lookupConsentRegion(): Promise<boolean> {
       ?.trim()
       .toLowerCase()
       .replace(/:\d+$/, "");
-    if (host !== location.hostname) return true;
+    if (host !== location.hostname) return timezoneNeedsConsent();
     const country = trace.match(/^loc=([A-Z0-9]{2})$/m)?.[1];
-    if (!country || country === "XX" || country === "T1") return true;
+    if (!country || country === "XX" || country === "T1") return timezoneNeedsConsent();
     return CONSENT_COUNTRIES.includes(country);
   } catch {
-    return true;
+    return timezoneNeedsConsent();
   }
 }
 
