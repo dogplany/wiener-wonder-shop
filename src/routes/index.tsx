@@ -66,6 +66,9 @@ const contents = [
 
 const kitItems = COMPLETE_KIT_GUIDES.map(guide => guide.detail ? `${guide.name} — ${guide.detail}` : guide.name);
 const faqs = [
+  ['I only have a few minutes a day. Will this work?', 'That is exactly why each lesson is 10 minutes, at floor level, once a day. Short and consistent beats long and occasional with a dachshund.'],
+  ['My puppy arrives in a few weeks. Should I wait?', 'Read Day 1 before arrival instead: pen, potty spot and first-night routine ready means a calm first night, not improvising at 2 a.m.'],
+  ['I already watch free videos. Why a guide?', 'Videos are scattered tips. This is the day-by-day order, made only for dachshunds — what to do today, tomorrow, and when to move on.'],
   ['My puppy is 8 weeks old. Is it too early?', 'No. Start with the gentle first-week lessons; the plan notes what’s age-appropriate. Keep sessions gentle and follow your veterinarian’s guidance.'],
   ['Standard or miniature dachshund?', 'Both. The routines and spine-safe guidance apply to standard and miniature dachshunds.'],
   ['How do I get the guide after paying?', 'You’ll get an instant download link right after checkout, plus a copy by email.'],
@@ -80,7 +83,6 @@ function PuppyPlan() {
   const finalRef = useRef<HTMLElement>(null);
   const stickyVisible = useStickyCheckout(heroRef, offerRef, finalRef);
   const [ready, setReady] = useState(false);
-  const [videoNotice, setVideoNotice] = useState(false);
 
   useEffect(() => {
     setReady(true);
@@ -123,9 +125,10 @@ function PuppyPlan() {
       </section>
 
       <section className="vsl-section section wrap reveal" id="watch">
-        <SectionHeading subtitle="60 seconds — see how the plan works">Watch: the first 21 days, handled</SectionHeading>
-        <div className="vsl-player"><img src={videoPoster.url} alt="Dachshund puppy at home — video preview poster" width={1536} height={864} loading="lazy"/><button type="button" aria-label="Play plan preview" onClick={() => setVideoNotice(true)}><Play size={32} fill="currentColor" aria-hidden="true"/></button><span className="vsl-sticker">A little plan. A lot of love.</span></div>
-        <p className="vsl-note" role="status">{videoNotice ? 'The video is not available yet. This is a preview poster only.' : 'Video preview coming soon — poster only.'}</p>
+        <SectionHeading subtitle="85 seconds — puppy plan, adult guide and the complete kit, explained">Watch: the first 21 days, handled</SectionHeading>
+        <div className="vsl-player"><video controls playsInline preload="none" poster={`${import.meta.env.BASE_URL}vsl-poster.jpg`} aria-label="Video: the Dachshund Puppy Plan, Spine-Safe adult guide and Complete Kit explained"><source src={`${import.meta.env.BASE_URL}vsl.mp4`} type="video/mp4"/></video><span className="vsl-sticker">A little plan. A lot of love.</span></div>
+        <p className="vsl-note">No time to watch? Everything is explained below — benefits, what's inside, and which guide fits your dog.</p>
+        <div className="benefit-strip" aria-label="What you get">{['Know exactly what to do each day — no 2 a.m. Googling','Fewer accidents, less biting, calmer nights','Spine-safe from day one: ramps, harness, safe lifting','10 minutes a day, positive only — no yelling','Printable kit + 15 sniff games included'].map(item => <span key={item}><Check size={15} aria-hidden="true"/>{item}</span>)}</div>
         <Checkout product={PUPPY_PLAN}>Get Instant Access — $9.99</Checkout>
       </section>
 
