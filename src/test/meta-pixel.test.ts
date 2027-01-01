@@ -25,7 +25,7 @@ describe('Meta offer tracking', () => {
     const event = { preventDefault: vi.fn() } as unknown as MouseEvent<HTMLAnchorElement>;
     for (const product of [PUPPY_PLAN, SPINE_SAFE, COMPLETE_KIT]) {
       handleCheckoutClick(event, product);
-      expect(window.fbq).toHaveBeenLastCalledWith('track', 'InitiateCheckout', { content_name: product.name, value: product.price, currency: 'USD' });
+      expect(window.fbq).toHaveBeenLastCalledWith('track', 'InitiateCheckout', { content_name: product.name, value: product.price, currency: 'USD' }, { eventID: expect.stringMatching(/^ic-/) });
     }
     expect(event.preventDefault).not.toHaveBeenCalled();
   });
